@@ -1,0 +1,44 @@
+{% load static %}
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Graphic Artist Login | JRR Graphics</title>
+    <link rel="stylesheet" href="{% static 'css/graphic_artist/login.css' %}">
+</head>
+
+<body>
+    <div class="container">
+        <div class="login-side">
+            <div class="login-box">
+                <div class="logo">
+                    GRAPHIC ARTIST LOGIN
+                </div>
+
+                <h1>Welcome Designer</h1>
+                <p class="subtitle">Access your creative workspace</p>
+
+                <form>
+                    <div class="input-group">
+                        <label>Username</label>
+                        <input type="text" placeholder="Enter username" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Password</label>
+                        <input type="password" placeholder="Enter password" required>
+                    </div>
+
+                    <div class="options">
+                        <a href="#">Forgot password?</a>
+                    </div>
+
+                    <button type="submit">LOGIN</button>
+                </form>
+            </div>
+        </div>
+
+        <div class="image-side" style="background-image: url('{% static "images/background.jpg" %}')"></div>
+    </div>
+</body>
+</html>
