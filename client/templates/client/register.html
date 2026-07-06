@@ -1,0 +1,85 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>Sign Up | JRR Graphics</title>
+    <link rel="stylesheet" href="{% static 'css/client/login.css' %}">
+    <style>
+        .login-box { max-width: 450px; }
+        .name-row { display: flex; gap: 12px; }
+        .name-row .input-group { flex: 1; }
+        .helptext { font-size: 12px; color: rgba(255,255,255,0.5); margin-top: 4px; }
+        .error-msg { color: #fca5a5; font-size: 13px; margin-bottom: 8px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="image-side"></div>
+        <div class="overlay-center">
+            <div class="login-box">
+                <h1>Create Account</h1>
+                <div class="logo">
+                    <img src="{% static 'images/logo.png' %}" alt="JRR Graphics Logo">
+                </div>
+                <p class="subtitle">Sign up to start ordering</p>
+
+                {% if form.non_field_errors %}
+                    {% for error in form.non_field_errors %}
+                        <p class="error-msg">{{ error }}</p>
+                    {% endfor %}
+                {% endif %}
+
+                <form method="post" action="{% url 'client:register' %}">
+                    {% csrf_token %}
+
+                    <div class="name-row">
+                        <div class="input-group">
+                            <label>First Name</label>
+                            {{ form.first_name }}
+                            {% if form.first_name.errors %}<p class="error-msg">{{ form.first_name.errors.0 }}</p>{% endif %}
+                        </div>
+                        <div class="input-group">
+                            <label>Last Name</label>
+                            {{ form.last_name }}
+                            {% if form.last_name.errors %}<p class="error-msg">{{ form.last_name.errors.0 }}</p>{% endif %}
+                        </div>
+                    </div>
+
+                    <div class="input-group">
+                        <label>Username</label>
+                        {{ form.username }}
+                        {% if form.username.errors %}<p class="error-msg">{{ form.username.errors.0 }}</p>{% endif %}
+                        {% if form.username.help_text %}<p class="helptext">{{ form.username.help_text }}</p>{% endif %}
+                    </div>
+
+                    <div class="input-group">
+                        <label>Email</label>
+                        {{ form.email }}
+                        {% if form.email.errors %}<p class="error-msg">{{ form.email.errors.0 }}</p>{% endif %}
+                    </div>
+
+                    <div class="input-group">
+                        <label>Password</label>
+                        {{ form.password1 }}
+                        {% if form.password1.errors %}<p class="error-msg">{{ form.password1.errors.0 }}</p>{% endif %}
+                        {% if form.password1.help_text %}<p class="helptext">{{ form.password1.help_text }}</p>{% endif %}
+                    </div>
+
+                    <div class="input-group">
+                        <label>Confirm Password</label>
+                        {{ form.password2 }}
+                        {% if form.password2.errors %}<p class="error-msg">{{ form.password2.errors.0 }}</p>{% endif %}
+                    </div>
+
+                    <button type="submit">SIGN UP</button>
+
+                    <div class="signup">
+                        Already have an account?
+                        <a href="{% url 'client:login' %}">Login</a>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</body>
+</html>

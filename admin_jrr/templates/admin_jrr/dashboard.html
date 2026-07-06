@@ -1,0 +1,80 @@
+{% extends "admin_jrr/base.html" %}
+
+{% block title %}Dashboard{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Dashboard</h1>
+        <p class="subtitle">Overview of your orders and operations</p>
+    </div>
+</div>
+
+<div class="stats-grid">
+    <div class="stat-card total">
+        <div class="stat-icon"><i class="fas fa-shopping-cart"></i></div>
+        <h3>Total Orders</h3>
+        <div class="number">{{ stats.total }}</div>
+    </div>
+    <div class="stat-card pending">
+        <div class="stat-icon"><i class="fas fa-clock"></i></div>
+        <h3>Pending</h3>
+        <div class="number">{{ stats.pending }}</div>
+    </div>
+    <div class="stat-card in-design">
+        <div class="stat-icon"><i class="fas fa-paint-brush"></i></div>
+        <h3>In Design</h3>
+        <div class="number">{{ stats.in_design }}</div>
+    </div>
+    <div class="stat-card completed">
+        <div class="stat-icon"><i class="fas fa-check-circle"></i></div>
+        <h3>Completed</h3>
+        <div class="number">{{ stats.completed }}</div>
+    </div>
+    <div class="stat-card delivered">
+        <div class="stat-icon"><i class="fas fa-box"></i></div>
+        <h3>Delivered</h3>
+        <div class="number">{{ stats.delivered }}</div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h2><i class="fas fa-history" style="margin-right:8px;color:var(--primary);"></i> Recent Orders</h2>
+        <a href="{% url 'admin_jrr:order_list' %}" class="btn btn-secondary btn-sm"><i class="fas fa-arrow-right"></i> View All</a>
+    </div>
+    {% if recent_orders %}
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Order</th>
+                        <th>Client</th>
+                        <th>Type</th>
+                        <th>Qty</th>
+                        <th>Status</th>
+                        <th>Deadline</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in recent_orders %}
+                        <tr onclick="window.location='{% url 'admin_jrr:order_detail' order.pk %}'">
+                            <td><strong>{{ order.title }}</strong></td>
+                            <td><i class="fas fa-user" style="color:var(--text-muted);margin-right:6px;"></i>{{ order.client.get_full_name|default:order.client.username }}</td>
+                            <td>{{ order.get_apparel_type_display }}</td>
+                            <td>{{ order.quantity }}</td>
+                            <td><span class="badge badge-{{ order.status }}"><i class="fas fa-circle" style="font-size:6px;margin-right:4px;"></i> {{ order.get_status_display }}</span></td>
+                            <td>{{ order.deadline|date:"M d, Y" }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <i class="fas fa-inbox"></i>
+            <p>No orders yet. Create your first order to get started.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

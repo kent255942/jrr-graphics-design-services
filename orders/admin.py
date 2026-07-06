@@ -1,0 +1,36 @@
+from django.contrib import admin
+
+from .models import Order, OrderFile, Payment
+
+
+class OrderFileInline(admin.TabularInline):
+    model = OrderFile
+    extra = 1
+
+
+class PaymentInline(admin.StackedInline):
+    model = Payment
+    can_delete = False
+
+
+@admin.register(Order)
+class OrderAdmin(admin.ModelAdmin):
+    list_display = [
+        "title", "client", "handled_by", "assigned_artist",
+        "apparel_type", "quantity", "deadline", "status", "created_at",
+    ]
+    list_filter = ["status", "apparel_type"]
+    search_fields = ["title", "client__username", "design_notes"]
+    inlines = [OrderFileInline, PaymentInline]
+    date_hierarchy = "created_at"
+
+
+@admin.register(OrderFile)
+class OrderFileAdmin(admin.ModelAdmin):
+    list_display = ["order", "description", "uploaded_at"]
+
+
+@admin.register(Payment)
+class PaymentAdmin(admin.ModelAdmin):
+    list_display = ["order", "type", "amount", "status", "paid_at"]
+    list_filter = ["type", "status"]

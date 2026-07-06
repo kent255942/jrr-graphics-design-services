@@ -1,44 +1,42 @@
 {% load static %}
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <title>Accounting Login | JRR Graphics</title>
     <link rel="stylesheet" href="{% static 'css/accounting/login.css' %}">
 </head>
-
 <body>
     <div class="container">
+        <div class="image-side" style="background-image: url('{% static "images/background.jpg" %}')"></div>
         <div class="login-side">
             <div class="login-box">
-                <div class="logo">
-                    ACCOUNTING LOGIN
-                </div>
-
+                <div class="logo">ACCOUNTING PORTAL</div>
                 <h1>Welcome</h1>
-                <p class="subtitle">Sign in to manage transactions and updates</p>
-
-                <form>
+                <p class="subtitle">Sign in to manage payments</p>
+                {% if messages %}
+                    {% for message in messages %}
+                        <p class="error-msg">{{ message }}</p>
+                    {% endfor %}
+                {% endif %}
+                {% if form.non_field_errors %}
+                    {% for error in form.non_field_errors %}
+                        <p class="error-msg">{{ error }}</p>
+                    {% endfor %}
+                {% endif %}
+                <form method="post" action="{% url 'accounting:login' %}">
+                    {% csrf_token %}
                     <div class="input-group">
                         <label>Username</label>
-                        <input type="text" placeholder="Enter username" required>
+                        {{ form.username }}
                     </div>
-
                     <div class="input-group">
                         <label>Password</label>
-                        <input type="password" placeholder="Enter password" required>
+                        {{ form.password }}
                     </div>
-
-                    <div class="options">
-                        <a href="#">Forgot password?</a>
-                    </div>
-
                     <button type="submit">LOGIN</button>
                 </form>
             </div>
         </div>
-
-        <div class="image-side" style="background-image: url('{% static "images/background.jpg" %}')"></div>
     </div>
 </body>
 </html>

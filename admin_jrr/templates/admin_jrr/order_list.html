@@ -1,0 +1,72 @@
+{% extends "admin_jrr/base.html" %}
+
+{% block title %}Orders{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1>Orders</h1>
+        <p class="subtitle">Manage and track all customer orders</p>
+    </div>
+    <a href="{% url 'admin_jrr:order_create' %}" class="btn btn-primary"><i class="fas fa-plus"></i> New Order</a>
+</div>
+
+<div class="filters">
+    <form method="get">
+        <div class="input-group">
+            <i class="fas fa-search"></i>
+            <input type="text" name="q" placeholder="Search client or title..." value="{{ search_query }}">
+        </div>
+        <select name="status">
+            <option value="">All Statuses</option>
+            {% for value, label in status_choices %}
+                <option value="{{ value }}" {% if current_status == value %}selected{% endif %}>{{ label }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit" class="btn btn-secondary btn-sm"><i class="fas fa-filter"></i> Filter</button>
+        {% if current_status or search_query %}
+            <a href="{% url 'admin_jrr:order_list' %}" class="btn btn-secondary btn-sm"><i class="fas fa-times"></i> Clear</a>
+        {% endif %}
+    </form>
+</div>
+
+<div class="card">
+    {% if orders %}
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Order</th>
+                        <th>Client</th>
+                        <th>Type</th>
+                        <th>Qty</th>
+                        <th>Artist</th>
+                        <th>Status</th>
+                        <th>Deadline</th>
+                        <th>Created</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in orders %}
+                        <tr onclick="window.location='{% url 'admin_jrr:order_detail' order.pk %}'">
+                            <td><strong>{{ order.title }}</strong></td>
+                            <td><i class="fas fa-user" style="color:var(--text-muted);margin-right:6px;"></i>{{ order.client.get_full_name|default:order.client.username }}</td>
+                            <td>{{ order.get_apparel_type_display }}</td>
+                            <td>{{ order.quantity }}</td>
+                            <td>{% if order.assigned_artist %}<i class="fas fa-paint-brush" style="color:var(--text-muted);margin-right:4px;"></i>{{ order.assigned_artist.get_full_name|default:order.assigned_artist.username }}{% else %}<span style="color:var(--text-muted);">—</span>{% endif %}</td>
+                            <td><span class="badge badge-{{ order.status }}"><i class="fas fa-circle" style="font-size:6px;margin-right:4px;"></i> {{ order.get_status_display }}</span></td>
+                            <td>{{ order.deadline|date:"M d, Y" }}</td>
+                            <td style="color:var(--text-muted);font-size:12px;">{{ order.created_at|date:"M d, Y" }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <i class="fas fa-inbox"></i>
+            <p>No orders found{% if current_status or search_query %} matching your filters{% endif %}.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

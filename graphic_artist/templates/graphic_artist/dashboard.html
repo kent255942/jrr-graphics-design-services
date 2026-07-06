@@ -1,0 +1,62 @@
+{% extends "graphic_artist/base.html" %}
+{% block title %}My Orders{% endblock %}
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1><i class="fas fa-paint-brush" style="color:var(--primary);margin-right:8px;"></i> My Orders</h1>
+        <p class="subtitle">Orders assigned to you</p>
+    </div>
+</div>
+<div class="stats-grid">
+    <div class="stat-card" style="border-left:4px solid var(--primary);">
+        <h3>Assigned</h3>
+        <div class="number">{{ stats.total }}</div>
+    </div>
+    <div class="stat-card" style="border-left:4px solid #3b82f6;">
+        <h3>In Design</h3>
+        <div class="number">{{ stats.in_design }}</div>
+    </div>
+    <div class="stat-card" style="border-left:4px solid #10b981;">
+        <h3>Completed</h3>
+        <div class="number">{{ stats.completed }}</div>
+    </div>
+</div>
+<div class="card">
+    <div class="card-header">
+        <h2><i class="fas fa-clipboard-list" style="color:var(--primary);margin-right:8px;"></i> Assigned Orders</h2>
+    </div>
+    {% if orders %}
+        <div class="table-wrapper">
+            <table>
+                <thead>
+                    <tr>
+                        <th>Order</th>
+                        <th>Client</th>
+                        <th>Type</th>
+                        <th>Qty</th>
+                        <th>Status</th>
+                        <th>Deadline</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for order in orders %}
+                        <tr onclick="window.location='{% url 'graphic_artist:order_detail' order.pk %}'">
+                            <td><strong>{{ order.title }}</strong></td>
+                            <td><i class="fas fa-user" style="color:var(--text-muted);margin-right:6px;"></i>{{ order.client.get_full_name|default:order.client.username }}</td>
+                            <td>{{ order.get_apparel_type_display }}</td>
+                            <td>{{ order.quantity }}</td>
+                            <td><span class="badge badge-{{ order.status }}"><i class="fas fa-circle" style="font-size:6px;margin-right:4px;"></i> {{ order.get_status_display }}</span></td>
+                            <td>{{ order.deadline|date:"M d, Y" }}</td>
+                        </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    {% else %}
+        <div class="empty-state">
+            <i class="fas fa-palette"></i>
+            <p>No orders assigned to you yet.</p>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

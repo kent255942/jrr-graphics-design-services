@@ -5,45 +5,42 @@
     <title>Client Login | JRR Graphics</title>
     <link rel="stylesheet" href="{% static 'css/client/login.css' %}">
 </head>
-
 <body>
     <div class="container">
         <div class="image-side"></div>
-
         <div class="overlay-center">
             <div class="login-box">
                 <h1>Welcome!</h1>
-
                 <div class="logo">
                     <img src="{% static 'images/logo.png' %}" alt="JRR Graphics Logo">
                 </div>
-
                 <p class="subtitle">Sign in to place your order</p>
 
-                <form>
+                {% if messages %}
+                    {% for message in messages %}
+                        <p class="error-msg">{{ message }}</p>
+                    {% endfor %}
+                {% endif %}
+                {% if form.non_field_errors %}
+                    {% for error in form.non_field_errors %}
+                        <p class="error-msg">{{ error }}</p>
+                    {% endfor %}
+                {% endif %}
+
+                <form method="post" action="{% url 'client:login' %}">
+                    {% csrf_token %}
                     <div class="input-group">
                         <label>Username</label>
-                        <input type="text"
-                            placeholder="Enter username"
-                            required>
+                        {{ form.username }}
                     </div>
-
                     <div class="input-group">
                         <label>Password</label>
-                        <input type="password"
-                            placeholder="Enter password"
-                            required>
+                        {{ form.password }}
                     </div>
-
-                    <div class="options">
-                        <a href="#">Forgot password?</a>
-                    </div>
-
                     <button type="submit">LOGIN</button>
-
                     <div class="signup">
                         Don't have an account?
-                        <a href="#">Sign Up</a>
+                        <a href="{% url 'client:register' %}">Sign Up</a>
                     </div>
                 </form>
             </div>

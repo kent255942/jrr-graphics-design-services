@@ -1,0 +1,88 @@
+{% extends "accounting/base.html" %}
+{% block title %}{{ order.title }}{% endblock %}
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1><i class="fas fa-file-invoice" style="color:var(--primary);margin-right:8px;"></i> {{ order.title }}</h1>
+        <p class="subtitle">Order #{{ order.pk }} &middot; {{ order.get_status_display }}</p>
+    </div>
+    <a href="{% url 'accounting:dashboard' %}" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Back</a>
+</div>
+
+<div class="card" style="margin-bottom:24px;">
+    <div class="card-header">
+        <h2><i class="fas fa-info-circle" style="color:var(--primary);margin-right:8px;"></i> Order Information</h2>
+    </div>
+    <div class="detail-grid">
+        <div class="detail-item">
+            <label><i class="fas fa-user" style="margin-right:4px;"></i> Client</label>
+            <p>{{ order.client.get_full_name|default:order.client.username }}</p>
+        </div>
+        <div class="detail-item">
+            <label><i class="fas fa-tshirt" style="margin-right:4px;"></i> Apparel Type</label>
+            <p>{{ order.get_apparel_type_display }}</p>
+        </div>
+        <div class="detail-item">
+            <label><i class="fas fa-sort-amount-up" style="margin-right:4px;"></i> Quantity</label>
+            <p>{{ order.quantity }}</p>
+        </div>
+        <div class="detail-item">
+            <label><i class="fas fa-calendar" style="margin-right:4px;"></i> Deadline</label>
+            <p>{{ order.deadline|date:"F d, Y" }}</p>
+        </div>
+        <div class="detail-item">
+            <label><i class="fas fa-paint-brush" style="margin-right:4px;"></i> Assigned Artist</label>
+            <p>{% if order.assigned_artist %}{{ order.assigned_artist.get_full_name|default:order.assigned_artist.username }}{% else %}—{% endif %}</p>
+        </div>
+    </div>
+</div>
+
+<div class="card">
+    <div class="card-header">
+        <h2><i class="fas fa-credit-card" style="color:var(--primary);margin-right:8px;"></i> Payment</h2>
+        {% if order.payment %}<span class="badge badge-{{ order.payment.status }}">{{ order.payment.get_status_display }}</span>{% endif %}
+    </div>
+    {% if order.payment and order.payment.status == 'paid' %}
+        <div class="detail-grid">
+            <div class="detail-item">
+                <label>Method</label>
+                <p><span class="badge badge-{{ order.payment.type }}">{{ order.payment.get_type_display }}</span></p>
+            </div>
+            <div class="detail-item">
+                <label>Amount</label>
+                <p style="font-size:20px;font-weight:700;color:#059669;">₱{{ order.payment.amount|floatformat:2 }}</p>
+            </div>
+            <div class="detail-item">
+                <label>Reference</label>
+                <p>{{ order.payment.reference_number|default:"—" }}</p>
+            </div>
+            <div class="detail-item">
+                <label>Paid At</label>
+                <p>{{ order.payment.paid_at|date:"M d, Y g:i A"|default:"—" }}</p>
+            </div>
+        </div>
+    {% else %}
+        <div class="card-body">
+            <h3 style="font-size:14px;font-weight:600;margin-bottom:16px;"><i class="fas fa-plus-circle" style="color:var(--primary);margin-right:6px;"></i> Record Payment</h3>
+            <form method="post" style="max-width:500px;">
+                {% csrf_token %}
+                <div class="form-row">
+                    <div class="form-group">
+                        <label>{{ payment_form.type.label }}</label>
+                        {{ payment_form.type }}
+                    </div>
+                    <div class="form-group">
+                        <label>{{ payment_form.amount.label }}</label>
+                        {{ payment_form.amount }}
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label>{{ payment_form.reference_number.label }}</label>
+                    {{ payment_form.reference_number }}
+                </div>
+                <button type="submit" class="btn btn-primary"><i class="fas fa-check"></i> Record Payment</button>
+            </form>
+        </div>
+    {% endif %}
+</div>
+{% endblock %}

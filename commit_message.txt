@@ -1,0 +1,16 @@
+Complete multi-portal JRR Graphics ordering system with 4 portals, seed data, and professional UI
+
+- Build Admin Staff portal (order CRUD, assign artists, update status)
+- Build Graphic Artist portal (view assigned orders, update status)
+- Build Accounting portal (view orders, record payments)
+- Build Client portal (register, view orders, order detail)
+- Create orders app with Order, OrderFile, Payment models
+- Implement group-based authorization decorators per portal
+- Add business logic service layer (services.py) for each portal
+- Add seed_data command: 15 test accounts across all groups (password: JrrGraphics2025!)
+- Add seed_demo_data command: 20 demo orders with realistic data, payments, and files
+- Fix VariableDoesNotExist error for nullable FK fields in templates
+- Fix get_object_or_404 in all detail views (was using .get())
+- Reset SQLite auto-increment on re-seed to prevent stale IDs
+- Professional UI: Inter font, Font Awesome icons, CSS custom properties
+- Responsive sidebar layout with stat cards and color-coded status badges

@@ -1,0 +1,61 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Admin Dashboard{% endblock %} | JRR Graphics</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <link rel="stylesheet" href="{% static 'css/admin_jrr/dashboard.css' %}">
+</head>
+<body>
+    <nav class="sidebar">
+        <div class="sidebar-header">
+            <h2>JRR Graphics</h2>
+            <p>Admin Panel</p>
+        </div>
+        <div class="sidebar-nav">
+            <span class="nav-section">Main</span>
+            <a href="{% url 'admin_jrr:dashboard' %}" {% if request.path == '/panel/dashboard/' %}class="active"{% endif %}>
+                <i class="fas fa-th-large"></i><span>Dashboard</span>
+            </a>
+
+            <span class="nav-section">Orders</span>
+            <a href="{% url 'admin_jrr:order_list' %}" {% if request.path == '/panel/orders/' %}class="active"{% endif %}>
+                <i class="fas fa-clipboard-list"></i><span>All Orders</span>
+            </a>
+            <a href="{% url 'admin_jrr:order_create' %}" {% if request.path == '/panel/orders/create/' %}class="active"{% endif %}>
+                <i class="fas fa-plus-circle"></i><span>New Order</span>
+            </a>
+            <span class="nav-section">Quick Filters</span>
+            <a href="/panel/orders/?status=pending" class="nav-sub"><i class="fas fa-clock"></i><span>Pending</span></a>
+            <a href="/panel/orders/?status=in_review" class="nav-sub"><i class="fas fa-search"></i><span>In Review</span></a>
+            <a href="/panel/orders/?status=in_design" class="nav-sub"><i class="fas fa-paint-brush"></i><span>In Design</span></a>
+            <a href="/panel/orders/?status=completed" class="nav-sub"><i class="fas fa-check-circle"></i><span>Completed</span></a>
+            <a href="/panel/orders/?status=delivered" class="nav-sub"><i class="fas fa-box"></i><span>Delivered</span></a>
+
+            <span class="nav-section">Portals</span>
+            <a href="/graphic/login/" target="_blank"><i class="fas fa-palette"></i><span>Graphic Artists</span></a>
+            <a href="/accounting/login/" target="_blank"><i class="fas fa-calculator"></i><span>Accounting</span></a>
+            <a href="/client/login/" target="_blank"><i class="fas fa-user-friends"></i><span>Clients</span></a>
+            <a href="/django-admin/" target="_blank"><i class="fas fa-cog"></i><span>Django Admin</span></a>
+        </div>
+        <div class="sidebar-footer">
+            <div class="user-name">{{ request.user.get_full_name|default:request.user.username }}</div>
+            <div class="user-role">Administrator</div>
+            <a href="{% url 'admin_jrr:logout' %}"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></a>
+        </div>
+    </nav>
+
+    <main class="main-content">
+        {% if messages %}
+            {% for message in messages %}
+                <div class="alert alert-{{ message.tags }}"><i class="fas fa-{% if message.tags == 'success' %}check-circle{% elif message.tags == 'error' %}exclamation-circle{% else %}info-circle{% endif %}"></i> {{ message }}</div>
+            {% endfor %}
+        {% endif %}
+        {% block content %}{% endblock %}
+    </main>
+</body>
+</html>

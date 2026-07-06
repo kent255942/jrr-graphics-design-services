@@ -1,0 +1,127 @@
+{% extends "admin_jrr/base.html" %}
+
+{% block title %}{{ order.title }}{% endblock %}
+
+{% block content %}
+<div class="page-header">
+    <div>
+        <h1><i class="fas fa-file-alt" style="color:var(--primary);margin-right:8px;"></i> {{ order.title }}</h1>
+        <p class="subtitle">Order #{{ order.pk }} &middot; Created {{ order.created_at|date:"M d, Y g:i A" }}</p>
+    </div>
+    <a href="{% url 'admin_jrr:order_list' %}" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Back to Orders</a>
+</div>
+
+<div class="stats-grid" style="margin-bottom:24px;">
+    <div class="stat-card" style="padding:16px 20px;">
+        <h3>Status</h3>
+        <div class="number" style="font-size:20px;"><span class="badge badge-{{ order.status }}" style="font-size:14px;padding:6px 16px;"><i class="fas fa-circle" style="font-size:8px;margin-right:6px;"></i> {{ order.get_status_display }}</span></div>
+    </div>
+    <div class="stat-card" style="padding:16px 20px;">
+        <h3>Total Quantity</h3>
+        <div class="number" style="font-size:20px;">{{ order.quantity }}</div>
+    </div>
+    <div class="stat-card" style="padding:16px 20px;">
+        <h3>Apparel Type</h3>
+        <div class="number" style="font-size:20px;">{{ order.get_apparel_type_display }}</div>
+    </div>
+    <div class="stat-card" style="padding:16px 20px;">
+        <h3>Deadline</h3>
+        <div class="number" style="font-size:20px;">{{ order.deadline|date:"M d, Y" }}</div>
+    </div>
+</div>
+
+<div class="card" style="margin-bottom:24px;">
+    <div class="card-header">
+        <h2><i class="fas fa-info-circle" style="color:var(--primary);margin-right:8px;"></i> Order Information</h2>
+    </div>
+    <div class="detail-grid">
+        <div class="detail-item">
+            <label><i class="fas fa-user" style="margin-right:4px;"></i> Client</label>
+            <p>{{ order.client.get_full_name|default:order.client.username }}</p>
+        </div>
+        <div class="detail-item">
+            <label><i class="fas fa-envelope" style="margin-right:4px;"></i> Client Email</label>
+            <p>{{ order.client.email }}</p>
+        </div>
+        <div class="detail-item">
+            <label><i class="fas fa-tshirt" style="margin-right:4px;"></i> Apparel Type</label>
+            <p>{{ order.get_apparel_type_display }}</p>
+        </div>
+        <div class="detail-item">
+            <label><i class="fas fa-sort-amount-up" style="margin-right:4px;"></i> Quantity</label>
+            <p>{{ order.quantity }}</p>
+        </div>
+        <div class="detail-item">
+            <label><i class="fas fa-calendar" style="margin-right:4px;"></i> Deadline</label>
+            <p>{{ order.deadline|date:"F d, Y" }}</p>
+        </div>
+        <div class="detail-item">
+            <label><i class="fas fa-user-tie" style="margin-right:4px;"></i> Handled By</label>
+            <p>{% if order.handled_by %}{{ order.handled_by.get_full_name|default:order.handled_by.username }}{% else %}—{% endif %}</p>
+        </div>
+        <div class="detail-item">
+            <label><i class="fas fa-paint-brush" style="margin-right:4px;"></i> Assigned Artist</label>
+            <p>{% if order.assigned_artist %}{{ order.assigned_artist.get_full_name|default:order.assigned_artist.username }}{% else %}<span style="color:var(--text-muted);">Not assigned</span>{% endif %}</p>
+        </div>
+        <div class="detail-item">
+            <label><i class="fas fa-clock" style="margin-right:4px;"></i> Created</label>
+            <p>{{ order.created_at|date:"M d, Y g:i A" }}</p>
+        </div>
+    </div>
+
+    {% if order.design_notes %}
+        <div style="padding:0 24px 24px;">
+            <div class="detail-item">
+                <label><i class="fas fa-sticky-note" style="margin-right:4px;"></i> Design Notes</label>
+                <p style="white-space:pre-wrap;margin-top:4px;font-weight:400;line-height:1.6;">{{ order.design_notes }}</p>
+            </div>
+        </div>
+    {% endif %}
+</div>
+
+{% if order.files.all %}
+    <div class="card" style="margin-bottom:24px;">
+        <div class="card-header">
+            <h2><i class="fas fa-paperclip" style="color:var(--primary);margin-right:8px;"></i> Reference Files ({{ order.files.count }})</h2>
+        </div>
+        <div class="file-list">
+            {% for f in order.files.all %}
+                <div class="file-item">
+                    <i class="fas fa-file-image" style="color:var(--text-muted);font-size:18px;"></i>
+                    <a href="{{ f.file.url }}" target="_blank">{{ f.description|default:f.file.name }}</a>
+                    <span class="file-meta">{{ f.uploaded_at|date:"M d, Y" }}</span>
+                </div>
+            {% endfor %}
+        </div>
+    </div>
+{% endif %}
+
+{% if not order.assigned_artist %}
+    <div class="card" style="margin-bottom:24px;">
+        <div class="action-section">
+            <h3><i class="fas fa-user-plus" style="margin-right:6px;color:var(--primary);"></i> Assign to Graphic Artist</h3>
+            <form method="post">
+                {% csrf_token %}
+                {{ assign_form.artist }}
+                <button type="submit" name="assign_artist" class="btn btn-primary btn-sm"><i class="fas fa-check"></i> Assign</button>
+            </form>
+            {% if assign_form.artist.errors %}
+                {% for error in assign_form.artist.errors %}
+                    <div class="alert alert-error" style="margin-top:8px;padding:8px 12px;"><i class="fas fa-exclamation-circle"></i> {{ error }}</div>
+                {% endfor %}
+            {% endif %}
+        </div>
+    </div>
+{% endif %}
+
+<div class="card">
+    <div class="action-section">
+        <h3><i class="fas fa-sync-alt" style="margin-right:6px;color:var(--primary);"></i> Update Status</h3>
+        <form method="post">
+            {% csrf_token %}
+            {{ status_form.status }}
+            <button type="submit" name="update_status" class="btn btn-primary btn-sm"><i class="fas fa-save"></i> Update</button>
+        </form>
+    </div>
+</div>
+{% endblock %}

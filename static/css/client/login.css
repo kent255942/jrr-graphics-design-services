@@ -153,6 +153,13 @@ button:hover {
     box-shadow: 0 12px 28px rgba(0,114,255,0.45);
 }
 
+.error-msg {
+    color: #fca5a5;
+    font-size: 14px;
+    margin-bottom: 12px;
+    text-align: left;
+}
+
 .signup {
     margin-top: 18px;
     font-size: 17px;
