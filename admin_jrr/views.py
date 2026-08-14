@@ -136,3 +136,4 @@ def order_detail(request, order_id):
         "assign_form": assign_form,
         "status_form": status_form,
     })
+
