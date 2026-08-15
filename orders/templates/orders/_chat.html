@@ -1,0 +1,46 @@
+{% load static %}
+<div class="card chat-card" id="jrr-chat-{{ chat_order.pk }}">
+    <div class="card-header">
+        <h2><i class="fas fa-comments" style="color:var(--primary);margin-right:8px;"></i> Chat</h2>
+    </div>
+    <div class="chat-tabs">
+        {% if chat_show_staff %}
+        <button type="button" class="chat-tab{% if chat_default_channel == 'staff' %} active{% endif %}" data-channel="staff">
+            <i class="fas fa-users"></i> Staff Chat <span class="chat-tab-badge"></span>
+        </button>
+        {% endif %}
+        <button type="button" class="chat-tab{% if chat_default_channel == 'client' %} active{% endif %}" data-channel="client">
+            <i class="fas fa-user"></i> Client Chat <span class="chat-tab-badge"></span>
+        </button>
+    </div>
+    <div class="chat-body">
+        <div class="chat-messages">
+            <div class="chat-empty"><i class="fas fa-comments"></i><span>Loading...</span></div>
+        </div>
+        <div class="chat-input">
+            <textarea placeholder="Type a message... (Enter to send)" rows="1"></textarea>
+            <button type="button" class="chat-send" title="Send"><i class="fas fa-paper-plane"></i></button>
+        </div>
+    </div>
+</div>
+<script src="{% static 'js/chat.js' %}"></script>
+<script>
+    (function () {
+        function initChat() {
+            if (!window.JRRChat) return;
+            var channels = {% if chat_show_staff %}["staff", "client"]{% else %}["client"]{% endif %};
+            window.JRRChat.init({
+                rootId: "jrr-chat-{{ chat_order.pk }}",
+                orderId: {{ chat_order.pk }},
+                currentUserId: {{ request.user.pk }},
+                defaultChannel: "{% if chat_default_channel %}{{ chat_default_channel }}{% else %}client{% endif %}",
+                channels: channels
+            });
+        }
+        if (document.readyState === "loading") {
+            document.addEventListener("DOMContentLoaded", initChat);
+        } else {
+            initChat();
+        }
+    })();
+</script>

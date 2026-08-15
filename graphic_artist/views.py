@@ -72,4 +72,7 @@ def order_detail(request, order_id):
     return render(request, "graphic_artist/order_detail.html", {
         "order": order,
         "form": form,
+        "chat_order": order,
+        "chat_show_staff": True,
+        "chat_default_channel": "client",
     })

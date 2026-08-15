@@ -9,22 +9,48 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="{% static 'css/accounting/dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'css/chat.css' %}">
 </head>
 <body>
     <nav class="sidebar">
         <div class="sidebar-header">
-            <h2>JRR Graphics</h2>
-            <p>Accounting Portal</p>
+            <div class="brand">
+                <div class="brand-logo"><i class="fas fa-calculator"></i></div>
+                <div>
+                    <h2>JRR Graphics</h2>
+                    <p>Accounting Portal</p>
+                </div>
+            </div>
         </div>
         <div class="sidebar-nav">
+            <span class="nav-section">Main</span>
             <a href="{% url 'accounting:dashboard' %}" {% if request.path == '/accounting/dashboard/' %}class="active"{% endif %}>
-                <i class="fas fa-chart-line"></i><span>Dashboard</span>
+                <span class="nav-icon"><i class="fas fa-chart-line"></i></span>
+                <span class="nav-text">Dashboard</span>
             </a>
+            <span class="nav-section">Payments</span>
+            <div class="nav-stat">
+                <div class="nav-stat-row">
+                    <span>Paid</span>
+                    <strong class="ok">{{ nav_paid }}</strong>
+                </div>
+                <div class="nav-stat-row">
+                    <span>Pending</span>
+                    <strong class="warn">{{ nav_pending_payments }}</strong>
+                </div>
+            </div>
         </div>
         <div class="sidebar-footer">
-            <div class="user-name">{{ request.user.get_full_name|default:request.user.username }}</div>
-            <div class="user-role">Accounting Staff</div>
-            <a href="{% url 'accounting:logout' %}"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></a>
+            <div class="user-card">
+                <div class="avatar">{{ nav_initials }}</div>
+                <div class="user-meta">
+                    <div class="user-name">{{ nav_full_name }}</div>
+                    <div class="user-role">Accounting Staff</div>
+                </div>
+            </div>
+            <a href="{% url 'accounting:logout' %}" class="logout-btn">
+                <i class="fas fa-sign-out-alt"></i> <span>Logout</span>
+            </a>
         </div>
     </nav>
     <main class="main-content">

@@ -14,7 +14,7 @@ Multi-portal Django web application for managing a graphic design and apparel pr
 
 ## Test Accounts
 
-All accounts use password: `JrrGraphics2025!`
+All accounts use password: `12345678`
 
 ### Superuser
 | Username | Email | Role |

@@ -3,7 +3,7 @@ from django.contrib.auth.models import User, Group
 from django.db import transaction
 
 
-TEST_PASSWORD = "JrrGraphics2025!"
+TEST_PASSWORD = "12345678"
 
 USERS = {
     "Superusers": [

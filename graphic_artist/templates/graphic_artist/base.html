@@ -9,22 +9,49 @@
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
     <link rel="stylesheet" href="{% static 'css/graphic_artist/dashboard.css' %}">
+    <link rel="stylesheet" href="{% static 'css/chat.css' %}">
 </head>
 <body>
     <nav class="sidebar">
         <div class="sidebar-header">
-            <h2>JRR Graphics</h2>
-            <p>Artist Portal</p>
+            <div class="brand">
+                <div class="brand-logo"><i class="fas fa-palette"></i></div>
+                <div>
+                    <h2>JRR Graphics</h2>
+                    <p>Artist Portal</p>
+                </div>
+            </div>
         </div>
         <div class="sidebar-nav">
+            <span class="nav-section">My Work</span>
             <a href="{% url 'graphic_artist:dashboard' %}" {% if request.path == '/graphic/dashboard/' %}class="active"{% endif %}>
-                <i class="fas fa-paint-brush"></i><span>My Orders</span>
+                <span class="nav-icon"><i class="fas fa-paint-brush"></i></span>
+                <span class="nav-text">My Orders</span>
+                <span class="nav-badge primary">{{ nav_my_in_design }}</span>
             </a>
+            <span class="nav-section">Overview</span>
+            <div class="nav-stat">
+                <div class="nav-stat-row">
+                    <span>Assigned</span>
+                    <strong>{{ nav_my_orders }}</strong>
+                </div>
+                <div class="nav-stat-row">
+                    <span>Completed</span>
+                    <strong class="ok">{{ nav_my_completed }}</strong>
+                </div>
+            </div>
         </div>
         <div class="sidebar-footer">
-            <div class="user-name">{{ request.user.get_full_name|default:request.user.username }}</div>
-            <div class="user-role">Graphic Artist</div>
-            <a href="{% url 'graphic_artist:logout' %}"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></a>
+            <div class="user-card">
+                <div class="avatar">{{ nav_initials }}</div>
+                <div class="user-meta">
+                    <div class="user-name">{{ nav_full_name }}</div>
+                    <div class="user-role">Graphic Artist</div>
+                </div>
+            </div>
+            <a href="{% url 'graphic_artist:logout' %}" class="logout-btn">
+                <i class="fas fa-sign-out-alt"></i> <span>Logout</span>
+            </a>
         </div>
     </nav>
     <main class="main-content">

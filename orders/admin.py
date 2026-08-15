@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Order, OrderFile, Payment
+from .models import Order, OrderFile, OrderMessage, Payment
 
 
 class OrderFileInline(admin.TabularInline):
@@ -28,6 +28,13 @@ class OrderAdmin(admin.ModelAdmin):
 @admin.register(OrderFile)
 class OrderFileAdmin(admin.ModelAdmin):
     list_display = ["order", "description", "uploaded_at"]
+
+
+@admin.register(OrderMessage)
+class OrderMessageAdmin(admin.ModelAdmin):
+    list_display = ["order", "channel", "sender", "created_at"]
+    list_filter = ["channel", "created_at"]
+    search_fields = ["body", "sender__username"]
 
 
 @admin.register(Payment)

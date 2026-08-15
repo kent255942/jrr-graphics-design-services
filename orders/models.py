@@ -77,6 +77,40 @@ class OrderFile(models.Model):
         return f"{self.description or 'File'} for {self.order}"
 
 
+class OrderMessage(models.Model):
+    class Channel(models.TextChoices):
+        STAFF = "staff", "Staff"
+        CLIENT = "client", "Client"
+
+    order = models.ForeignKey(
+        Order, on_delete=models.CASCADE, related_name="messages"
+    )
+    channel = models.CharField(
+        max_length=10,
+        choices=Channel.choices,
+        default=Channel.STAFF,
+        db_index=True,
+    )
+    sender = models.ForeignKey(
+        settings.AUTH_USER_MODEL,
+        on_delete=models.CASCADE,
+        related_name="sent_order_messages",
+    )
+    body = models.TextField()
+    read_by = models.ManyToManyField(
+        settings.AUTH_USER_MODEL,
+        related_name="read_order_messages",
+        blank=True,
+    )
+    created_at = models.DateTimeField(default=timezone.now, db_index=True)
+
+    class Meta:
+        ordering = ["created_at"]
+
+    def __str__(self):
+        return f"[{self.get_channel_display()}] {self.sender} on {self.order}"
+
+
 class Payment(models.Model):
     class PaymentType(models.TextChoices):
         CASH = "cash", "Cash"

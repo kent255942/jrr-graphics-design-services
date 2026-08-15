@@ -135,5 +135,8 @@ def order_detail(request, order_id):
         "order": order,
         "assign_form": assign_form,
         "status_form": status_form,
+        "chat_order": order,
+        "chat_show_staff": True,
+        "chat_default_channel": "staff",
     })
 

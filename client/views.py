@@ -69,4 +69,9 @@ def dashboard(request):
 @client_required
 def order_detail(request, order_id):
     order = get_object_or_404(get_client_orders(request.user).prefetch_related("files"), pk=order_id)
-    return render(request, "client/order_detail.html", {"order": order})
+    return render(request, "client/order_detail.html", {
+        "order": order,
+        "chat_order": order,
+        "chat_show_staff": False,
+        "chat_default_channel": "client",
+    })
