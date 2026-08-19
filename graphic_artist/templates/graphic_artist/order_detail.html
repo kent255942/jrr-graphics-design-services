@@ -6,7 +6,10 @@
         <h1><i class="fas fa-file-alt" style="color:var(--primary);margin-right:8px;"></i> {{ order.title }}</h1>
         <p class="subtitle">Order assigned to you</p>
     </div>
-    <a href="{% url 'graphic_artist:dashboard' %}" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Back</a>
+    <div style="display:flex;gap:10px;align-items:center;">
+        <a href="{% url 'graphic_artist:design_editor' order_id=order.pk %}" class="btn btn-primary"><i class="fas fa-paint-brush"></i> Design</a>
+        <a href="{% url 'graphic_artist:dashboard' %}" class="btn btn-secondary"><i class="fas fa-arrow-left"></i> Back</a>
+    </div>
 </div>
 
 <div class="order-layout">
@@ -31,6 +34,30 @@
                 </div>
             {% endif %}
         </div>
+
+        {% if designs %}
+        <div class="card" style="margin-bottom:24px;">
+            <div class="card-header">
+                <h2><i class="fas fa-palette" style="color:var(--primary);margin-right:8px;"></i> Designs <span style="font-weight:400;font-size:12px;color:var(--text-muted);margin-left:4px;">({{ designs.count }})</span></h2>
+                <a href="{% url 'graphic_artist:design_editor' order_id=order.pk %}" class="btn btn-primary btn-sm"><i class="fas fa-plus"></i> New</a>
+            </div>
+            <div class="ref-gallery">
+                {% for d in designs %}
+                <a class="ref-thumb" href="{% url 'graphic_artist:design_editor' order_id=order.pk %}?design={{ d.pk }}" title="{{ d.title }}">
+                    {% if d.exported_file %}
+                    <div class="ref-img" style="background-image:url('{{ d.exported_file.url }}');"></div>
+                    {% else %}
+                    <div class="ref-img" style="background:linear-gradient(135deg,#e0e7ff,#dbeafe);display:flex;align-items:center;justify-content:center;"><i class="fas fa-palette" style="font-size:32px;color:#3b82f6;opacity:.4;"></i></div>
+                    {% endif %}
+                    <span class="ref-label">
+                        <i class="fas fa-paint-brush"></i> {{ d.title }}
+                        {% if d.is_final %}<span style="color:#059669;margin-left:4px;"><i class="fas fa-check-circle"></i> Final</span>{% endif %}
+                    </span>
+                </a>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
 
         <div class="card" style="margin-bottom:24px;">
             <div class="card-header">
@@ -78,10 +105,21 @@
         <div class="card" style="margin-bottom:24px;">
             <div class="action-section">
                 <h3><i class="fas fa-sync-alt" style="margin-right:6px;color:var(--primary);"></i> Update Status</h3>
-                <form method="post">
+                <div class="status-stepper" id="status-stepper" data-current="{{ order.status }}">
+                    <div class="step" data-value="pending"><div class="step-circle">1</div><span class="step-label">Pending</span></div>
+                    <div class="step-connector"></div>
+                    <div class="step" data-value="in_review"><div class="step-circle">2</div><span class="step-label">In Review</span></div>
+                    <div class="step-connector"></div>
+                    <div class="step" data-value="in_design"><div class="step-circle">3</div><span class="step-label">In Design</span></div>
+                    <div class="step-connector"></div>
+                    <div class="step" data-value="completed"><div class="step-circle">4</div><span class="step-label">Completed</span></div>
+                    <div class="step-connector"></div>
+                    <div class="step" data-value="delivered"><div class="step-circle">5</div><span class="step-label">Delivered</span></div>
+                </div>
+                <form method="post" id="status-stepper-form" style="display:none;">
                     {% csrf_token %}
                     {{ form.status }}
-                    <button type="submit" class="btn btn-primary btn-sm"><i class="fas fa-save"></i> Update</button>
+                    <button type="submit" id="status-stepper-submit">go</button>
                 </form>
             </div>
         </div>
@@ -90,4 +128,34 @@
     </div>
 
 </div>
+
+<script>
+(function(){
+    var stepper = document.getElementById("status-stepper");
+    var form = document.getElementById("status-stepper-form");
+    var select = form.querySelector("select");
+    var current = stepper.dataset.current;
+    var values = ["pending","in_review","in_design","completed","delivered"];
+    var currentIdx = values.indexOf(current);
+
+    function renderStepper(){
+        stepper.querySelectorAll(".step").forEach(function(step, i){
+            step.classList.remove("completed","active","upcoming");
+            if(i < currentIdx) step.classList.add("completed");
+            else if(i === currentIdx) step.classList.add("active");
+            else step.classList.add("upcoming");
+        });
+    }
+
+    stepper.querySelectorAll(".step").forEach(function(step, i){
+        step.addEventListener("click", function(){
+            if(i > currentIdx + 1) return;
+            select.value = step.dataset.value;
+            form.requestSubmit();
+        });
+    });
+
+    renderStepper();
+})();
+</script>
 {% endblock %}

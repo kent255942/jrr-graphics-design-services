@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from .models import Order, OrderFile, OrderMessage, Payment
+from .models import Design, Order, OrderFile, OrderMessage, Payment
 
 
 class OrderFileInline(admin.TabularInline):
@@ -41,3 +41,10 @@ class OrderMessageAdmin(admin.ModelAdmin):
 class PaymentAdmin(admin.ModelAdmin):
     list_display = ["order", "type", "amount", "status", "paid_at"]
     list_filter = ["type", "status"]
+
+
+@admin.register(Design)
+class DesignAdmin(admin.ModelAdmin):
+    list_display = ["title", "order", "apparel_template", "is_final", "updated_at"]
+    list_filter = ["apparel_template", "is_final"]
+    search_fields = ["title", "order__title"]

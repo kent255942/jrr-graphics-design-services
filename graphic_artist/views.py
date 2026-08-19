@@ -1,7 +1,13 @@
 from django.contrib import messages
 from django.contrib.auth import login, logout
 from django.contrib.auth.decorators import login_required
-from django.shortcuts import redirect, render
+from django.http import JsonResponse
+from django.shortcuts import get_object_or_404, redirect, render
+from django.views.decorators.http import require_POST
+from django.core.files.base import ContentFile
+import base64
+
+from orders.models import Design, Order
 
 from .forms import LoginForm, OrderCompleteForm
 from .services import (
@@ -75,4 +81,122 @@ def order_detail(request, order_id):
         "chat_order": order,
         "chat_show_staff": True,
         "chat_default_channel": "client",
+        "designs": order.designs.all(),
+    })
+
+
+@artist_required
+def design_editor(request, order_id):
+    order = get_object_or_404(
+        Order.objects.select_related("client"), pk=order_id
+    )
+    designs = order.designs.all()
+    design_id = request.GET.get("design")
+    design = None
+    if design_id:
+        design = get_object_or_404(Design, pk=design_id, order=order)
+    elif designs.exists():
+        design = designs.first()
+
+    if not design:
+        design = Design.objects.create(
+            order=order,
+            title=f"{order.title} - Design",
+            apparel_template=Design.ApparelTemplate.T_SHIRT_FRONT,
+        )
+
+    reference_files = list(
+        order.files.values("pk", "file", "description", "uploaded_at")
+    )
+    for f in reference_files:
+        f["url"] = f["file"]
+
+    return render(request, "graphic_artist/design_editor.html", {
+        "order": order,
+        "design": design,
+        "designs": designs,
+        "reference_files": reference_files,
+        "apparel_choices": Design.ApparelTemplate.choices,
+        "print_size": design.get_print_size(),
+    })
+
+
+@artist_required
+@require_POST
+def design_save(request, order_id):
+    order = get_object_or_404(Order, pk=order_id)
+    design_id = request.POST.get("design_id")
+    canvas_json = request.POST.get("canvas_json", "")
+    title = request.POST.get("title", "Untitled Design")
+    apparel_template = request.POST.get("apparel_template", "t_shirt_front")
+
+    if design_id:
+        design = get_object_or_404(Design, pk=design_id, order=order)
+        design.canvas_json = canvas_json
+        design.title = title
+        design.apparel_template = apparel_template
+        design.save()
+    else:
+        design = Design.objects.create(
+            order=order,
+            title=title,
+            apparel_template=apparel_template,
+            canvas_json=canvas_json,
+        )
+
+    return JsonResponse({"ok": True, "design_id": design.pk})
+
+
+@artist_required
+@require_POST
+def design_export(request, order_id):
+    order = get_object_or_404(Order, pk=order_id)
+    design_id = request.POST.get("design_id")
+    image_data = request.POST.get("image_data", "")
+    title = request.POST.get("title", "Exported Design")
+    apparel_template = request.POST.get("apparel_template", "t_shirt_front")
+
+    if not image_data:
+        return JsonResponse({"ok": False, "error": "No image data"}, status=400)
+
+    if "," in image_data:
+        image_data = image_data.split(",", 1)[1]
+
+    try:
+        image_bytes = base64.b64decode(image_data)
+    except Exception:
+        return JsonResponse({"ok": False, "error": "Invalid image data"}, status=400)
+
+    design = None
+    if design_id:
+        design = get_object_or_404(Design, pk=design_id, order=order)
+        design.exported_file.save(
+            f"{order.pk}_{design.pk}_export.png",
+            ContentFile(image_bytes),
+            save=True,
+        )
+    else:
+        design = Design.objects.create(
+            order=order,
+            title=title,
+            apparel_template=apparel_template,
+            exported_file=f"designs/exports/{order.pk}_export.png",
+        )
+        design.exported_file.save(
+            f"{order.pk}_export.png",
+            ContentFile(image_bytes),
+            save=True,
+        )
+
+    from orders.models import OrderFile
+    OrderFile.objects.create(
+        order=order,
+        file=design.exported_file,
+        description=f"Sublimation Export - {title} ({design.get_apparel_template_display()})",
+    )
+
+    return JsonResponse({
+        "ok": True,
+        "design_id": design.pk,
+        "file_url": design.exported_file.url,
     })

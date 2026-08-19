@@ -114,16 +114,58 @@
     </div>
 {% endif %}
 
-<div class="card">
+<div class="card" style="margin-bottom:24px;">
     <div class="action-section">
         <h3><i class="fas fa-sync-alt" style="margin-right:6px;color:var(--primary);"></i> Update Status</h3>
-        <form method="post">
+        <div class="status-stepper" id="status-stepper" data-current="{{ order.status }}">
+            <div class="step" data-value="pending"><div class="step-circle">1</div><span class="step-label">Pending</span></div>
+            <div class="step-connector"></div>
+            <div class="step" data-value="in_review"><div class="step-circle">2</div><span class="step-label">In Review</span></div>
+            <div class="step-connector"></div>
+            <div class="step" data-value="in_design"><div class="step-circle">3</div><span class="step-label">In Design</span></div>
+            <div class="step-connector"></div>
+            <div class="step" data-value="completed"><div class="step-circle">4</div><span class="step-label">Completed</span></div>
+            <div class="step-connector"></div>
+            <div class="step" data-value="delivered"><div class="step-circle">5</div><span class="step-label">Delivered</span></div>
+        </div>
+        <form method="post" id="status-stepper-form" style="display:none;">
             {% csrf_token %}
             {{ status_form.status }}
-            <button type="submit" name="update_status" class="btn btn-primary btn-sm"><i class="fas fa-save"></i> Update</button>
+            <button type="submit" name="update_status" id="status-stepper-submit">go</button>
         </form>
     </div>
 </div>
 
 {% include "orders/_chat.html" %}
+
+<script>
+(function(){
+    var stepper = document.getElementById("status-stepper");
+    var form = document.getElementById("status-stepper-form");
+    var select = form.querySelector("select");
+    var current = stepper.dataset.current;
+    var values = ["pending","in_review","in_design","completed","delivered"];
+    var currentIdx = values.indexOf(current);
+
+    function renderStepper(){
+        stepper.querySelectorAll(".step").forEach(function(step, i){
+            step.classList.remove("completed","active","upcoming");
+            if(i < currentIdx) step.classList.add("completed");
+            else if(i === currentIdx) step.classList.add("active");
+            else step.classList.add("upcoming");
+        });
+    }
+
+    stepper.querySelectorAll(".step").forEach(function(step, i){
+        step.addEventListener("click", function(){
+            if(i > currentIdx + 1) return;
+            var val = step.dataset.value;
+            select.value = val;
+            form.requestSubmit();
+        });
+    });
+
+    renderStepper();
+})();
+</script>
 {% endblock %}

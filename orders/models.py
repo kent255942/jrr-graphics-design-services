@@ -111,6 +111,62 @@ class OrderMessage(models.Model):
         return f"[{self.get_channel_display()}] {self.sender} on {self.order}"
 
 
+class Design(models.Model):
+    class ApparelTemplate(models.TextChoices):
+        T_SHIRT_FRONT = "t_shirt_front", "T-Shirt Front"
+        T_SHIRT_BACK = "t_shirt_back", "T-Shirt Back"
+        POLO_FRONT = "polo_front", "Polo Front"
+        POLO_BACK = "polo_back", "Polo Back"
+        HOODIE_FRONT = "hoodie_front", "Hoodie Front"
+        HOODIE_BACK = "hoodie_back", "Hoodie Back"
+        CAP_FRONT = "cap_front", "Cap Front"
+        TOTE_FRONT = "tote_front", "Tote Bag Front"
+        BLANK = "blank", "Blank Canvas"
+
+    APPAREL_PRINT_SIZE = {
+        "t_shirt_front": (2400, 3200),
+        "t_shirt_back": (2400, 3200),
+        "polo_front": (2400, 3200),
+        "polo_back": (2400, 3200),
+        "hoodie_front": (2400, 3200),
+        "hoodie_back": (2400, 3200),
+        "cap_front": (2400, 1200),
+        "tote_front": (2400, 2400),
+        "blank": (2400, 3200),
+    }
+
+    order = models.ForeignKey(
+        Order, on_delete=models.CASCADE, related_name="designs"
+    )
+    title = models.CharField(max_length=200, default="Untitled Design")
+    apparel_template = models.CharField(
+        max_length=20,
+        choices=ApparelTemplate.choices,
+        default=ApparelTemplate.T_SHIRT_FRONT,
+    )
+    canvas_json = models.TextField(blank=True, default="")
+    thumbnail = models.ImageField(
+        upload_to="designs/thumbnails/%Y/%m/", blank=True
+    )
+    exported_file = models.ImageField(
+        upload_to="designs/exports/%Y/%m/", blank=True
+    )
+    is_final = models.BooleanField(default=False)
+    created_at = models.DateTimeField(default=timezone.now)
+    updated_at = models.DateTimeField(auto_now=True)
+
+    class Meta:
+        ordering = ["-updated_at"]
+
+    def __str__(self):
+        return f"Design: {self.title} ({self.get_apparel_template_display()})"
+
+    def get_print_size(self):
+        return self.APPAREL_PRINT_SIZE.get(
+            self.apparel_template, (2400, 3200)
+        )
+
+
 class Payment(models.Model):
     class PaymentType(models.TextChoices):
         CASH = "cash", "Cash"

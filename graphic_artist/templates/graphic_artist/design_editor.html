@@ -1,0 +1,210 @@
+{% extends "graphic_artist/base_editor.html" %}
+{% load static %}
+{% block title %}Design Editor{% endblock %}
+{% block content %}
+<div class="de-menu">
+    <div class="de-menu-item" onclick="DE.undo()"><i class="fas fa-undo"></i></div>
+    <div class="de-menu-item" onclick="DE.redo()"><i class="fas fa-redo"></i></div>
+    <div class="de-menu-item" onclick="DE.toggleGrid()" id="de-grid-btn"><i class="fas fa-border-all"></i> Grid</div>
+    <div class="de-menu-right">
+        <a href="{% url 'graphic_artist:order_detail' order_id=order.pk %}" class="de-menu-item" style="text-decoration:none;"><i class="fas fa-arrow-left"></i> Back to Order</a>
+        <div class="de-menu-item" onclick="DE.save()"><i class="fas fa-save"></i> Save</div>
+        <div class="de-menu-item danger" onclick="DE.exportPNG()"><i class="fas fa-file-export"></i> Export for Sublimation</div>
+    </div>
+</div>
+
+<div class="de-options">
+    <div id="de-options-content" style="display:flex;align-items:center;gap:12px;"></div>
+</div>
+
+<div class="de-body">
+    <div class="de-tools">
+        <button class="de-tool active" data-tool="move" onclick="setTool('move')" title="Move (V)"><i class="fas fa-mouse-pointer"></i><span class="de-tool-key">V</span></button>
+        <button class="de-tool" data-tool="text" onclick="setTool('text')" title="Text (T)"><i class="fas fa-font"></i><span class="de-tool-key">T</span></button>
+        <div class="de-tool-sep"></div>
+        <button class="de-tool" data-tool="rect" onclick="setTool('rect')" title="Rectangle (U)"><i class="fas fa-square"></i><span class="de-tool-key">U</span></button>
+        <button class="de-tool" data-tool="circle" onclick="setTool('circle')" title="Circle"><i class="fas fa-circle"></i></button>
+        <button class="de-tool" data-tool="triangle" onclick="setTool('triangle')" title="Triangle"><i class="fas fa-play fa-rotate-270"></i></button>
+        <button class="de-tool" data-tool="line" onclick="setTool('line')" title="Line"><i class="fas fa-minus fa-rotate-45"></i></button>
+        <div class="de-tool-sep"></div>
+        <button class="de-tool" data-tool="eyedropper" onclick="setTool('eyedropper')" title="Eyedropper (I)"><i class="fas fa-eye-dropper"></i><span class="de-tool-key">I</span></button>
+        <div class="de-tool-sep"></div>
+        <button class="de-tool" data-tool="zoom" onclick="setTool('zoom')" title="Zoom (Z)"><i class="fas fa-search"></i><span class="de-tool-key">Z</span></button>
+        <button class="de-tool" data-tool="hand" onclick="setTool('hand')" title="Hand (H)"><i class="fas fa-hand-paper"></i><span class="de-tool-key">H</span></button>
+        <div class="de-tool-sep"></div>
+        <button class="de-tool" onclick="DE.duplicate()" title="Duplicate (Ctrl+J)"><i class="fas fa-copy"></i></button>
+        <button class="de-tool" onclick="DE.deleteSelected()" title="Delete (Del)"><i class="fas fa-trash"></i></button>
+        <div class="de-tool-sep"></div>
+        <button class="de-tool" onclick="DE.bringForward()" title="Bring Forward"><i class="fas fa-arrow-up"></i></button>
+        <button class="de-tool" onclick="DE.sendBackward()" title="Send Backward"><i class="fas fa-arrow-down"></i></button>
+        <div class="de-tool-colors">
+            <div class="de-tool-fg" id="de-fg-color" style="background:#000000;" onclick="document.getElementById('de-fg-pick').click()" title="Foreground Color"></div>
+            <div class="de-tool-bg" style="background:#ffffff;" title="Background Color"></div>
+            <input type="color" id="de-fg-pick" value="#000000" style="display:none;" onchange="document.getElementById('de-fg-color').style.background=this.value">
+        </div>
+    </div>
+
+    <div class="de-canvas-area">
+        <div class="de-rulers-wrap">
+            <div class="de-ruler-corner"></div>
+            <div class="de-ruler-h" id="de-ruler-h-wrap"><canvas class="de-ruler-canvas" id="de-ruler-h"></canvas></div>
+        </div>
+        <div class="de-rulers-body">
+            <div class="de-ruler-v" id="de-ruler-v-wrap"><canvas class="de-ruler-canvas-v" id="de-ruler-v"></canvas></div>
+            <div class="de-canvas-viewport grid-bg" id="de-viewport">
+                <div class="de-grid-overlay" id="de-grid-overlay"></div>
+                <div class="de-canvas-holder" id="de-canvas-holder">
+                    <canvas id="de-canvas"></canvas>
+                </div>
+            </div>
+        </div>
+        <div class="de-status">
+            <span id="de-zoom-label">100%</span>
+            <div class="de-status-sep"></div>
+            <span id="de-print-size">{{ print_size.0 }} × {{ print_size.1 }} px (300 DPI)</span>
+            <div class="de-status-sep"></div>
+            <span id="de-obj-count">0 objects</span>
+            <div class="de-status-sep"></div>
+            <span>V: Move &middot; T: Text &middot; U: Shape &middot; I: Pick &middot; Ctrl+S: Save &middot; Ctrl+Z: Undo</span>
+        </div>
+    </div>
+
+    <div class="de-panels">
+        <div class="de-panel-tab-bar">
+            <div class="de-panel-tab active" onclick="switchPanelTab(this,'layers')">Layers</div>
+            <div class="de-panel-tab" onclick="switchPanelTab(this,'color')">Color</div>
+            <div class="de-panel-tab" onclick="switchPanelTab(this,'props')">Props</div>
+            <div class="de-panel-tab" onclick="switchPanelTab(this,'history')">History</div>
+        </div>
+
+        <div class="de-panel" id="panel-layers">
+            <div class="de-panel-header" onclick="togglePanel(this)">
+                <span class="de-panel-title">Layers</span>
+                <i class="fas fa-chevron-down de-panel-toggle"></i>
+            </div>
+            <div class="de-panel-body np">
+                <div class="de-layers-ops">
+                    <button onclick="DE.bringForward()" title="Bring Forward"><i class="fas fa-arrow-up"></i></button>
+                    <button onclick="DE.sendBackward()" title="Send Backward"><i class="fas fa-arrow-down"></i></button>
+                    <button onclick="DE.duplicate()" title="Duplicate"><i class="fas fa-copy"></i></button>
+                    <button onclick="DE.deleteSelected()" title="Delete"><i class="fas fa-trash"></i></button>
+                </div>
+                <div class="de-layer-list" id="de-layer-list"></div>
+            </div>
+        </div>
+
+        <div class="de-panel" id="panel-color" style="display:none;">
+            <div class="de-panel-header" onclick="togglePanel(this)">
+                <span class="de-panel-title">Color</span>
+                <i class="fas fa-chevron-down de-panel-toggle"></i>
+            </div>
+            <div class="de-panel-body">
+                <div class="de-color-preview">
+                    <div class="de-color-swatch active" id="de-color-fg" style="background:#000000;" onclick="document.getElementById('de-color-fg-pick').click()"></div>
+                    <input type="color" id="de-color-fg-pick" value="#000000" style="display:none;" onchange="document.getElementById('de-color-fg').style.background=this.value;document.getElementById('de-hex-input').value=this.value;">
+                    <div class="de-color-hex"><input id="de-hex-input" type="text" value="#000000" placeholder="#000000"></div>
+                </div>
+                <div class="de-recent-label">Swatches</div>
+                <div class="de-swatches" id="de-swatches"></div>
+                <div class="de-recent-label">Recent</div>
+                <div class="de-recent" id="de-recent-colors"></div>
+            </div>
+        </div>
+
+        <div class="de-panel" id="panel-props" style="display:none;">
+            <div class="de-panel-header" onclick="togglePanel(this)">
+                <span class="de-panel-title">Properties</span>
+                <i class="fas fa-chevron-down de-panel-toggle"></i>
+            </div>
+            <div class="de-panel-body">
+                <div class="de-prop-row" style="margin-bottom:8px;">
+                    <label>Template</label>
+                    <select onchange="DE.changeTemplate(this.value)">
+                        {% for val, label in apparel_choices %}
+                        <option value="{{ val }}" {% if val == design.apparel_template %}selected{% endif %}>{{ label }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                <div id="de-props-content">
+                    <div style="text-align:center;padding:20px;color:rgba(255,255,255,0.2);font-size:11px;">Select an object</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="de-panel" id="panel-history" style="display:none;">
+            <div class="de-panel-header" onclick="togglePanel(this)">
+                <span class="de-panel-title">History</span>
+                <i class="fas fa-chevron-down de-panel-toggle"></i>
+            </div>
+            <div class="de-panel-body np">
+                <div class="de-history-list" id="de-history-list"></div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+var DE_CONFIG = {
+    printW: {{ print_size.0 }},
+    printH: {{ print_size.1 }},
+    designId: {{ design.pk }},
+    orderId: {{ order.pk }},
+    savedJson: {{ design.canvas_json|safe|default:"''" }},
+    apparel: "{{ design.apparel_template }}",
+};
+
+function setTool(t){
+    if(window.DE && DE.setProp) {}
+    activeTool = t;
+    document.querySelectorAll(".de-tool").forEach(function(b){b.classList.toggle("active",b.dataset.tool===t);});
+    if(t==="text")DE.addText();
+    else if(t==="rect")DE.addRect();
+    else if(t==="circle")DE.addCircle();
+    else if(t==="triangle")DE.addTriangle();
+    else if(t==="line")DE.addLine();
+}
+var activeTool = "move";
+
+function switchPanelTab(el, name){
+    el.parentElement.querySelectorAll(".de-panel-tab").forEach(function(t){t.classList.remove("active");});
+    el.classList.add("active");
+    ["layers","color","props","history"].forEach(function(p){
+        var panel = document.getElementById("panel-"+p);
+        if(panel) panel.style.display = (p===name) ? "" : "none";
+    });
+}
+
+function togglePanel(header){
+    header.parentElement.classList.toggle("collapsed");
+}
+
+/* ── Rulers ── */
+function drawRulers(){
+    var hv=document.getElementById("de-ruler-h"),vv=document.getElementById("de-ruler-v");
+    if(!hv||!vv)return;
+    var zoom=typeof canvas!=="undefined"?canvas.getZoom():1;
+    var hCtx=hv.getContext("2d"),vCtx=vv.getContext("2d");
+    var vw=v.parentElement?Math.min(v.parentElement.clientWidth,600):600;
+    var vh=Math.min(hv.parentElement?hv.parentElement.clientHeight:20,20);
+    hv.width=vw;hv.height=vh;vv.width=18;vv.height=vw;
+    hCtx.fillStyle="#252538";hCtx.fillRect(0,0,vw,vh);
+    vCtx.fillStyle="#252538";vCtx.fillRect(0,0,18,vw);
+    hCtx.fillStyle="rgba(255,255,255,0.25)";hCtx.font="9px Inter,sans-serif";
+    vCtx.fillStyle="rgba(255,255,255,0.25)";vCtx.font="9px Inter,sans-serif";
+    for(var i=0;i<vw;i+=50*zoom){
+        var px=i+40;
+        hCtx.fillText(Math.round((px-40)/zoom),px,vh-3);
+        hCtx.strokeStyle="rgba(255,255,255,0.15)";hCtx.beginPath();hCtx.moveTo(px,0);hCtx.lineTo(px,vh-10);hCtx.stroke();
+    }
+    for(var j=0;j<Math.min(vw,600);j+=50*zoom){
+        var py=j+40;
+        vCtx.save();vCtx.translate(12,py);vCtx.rotate(-Math.PI/2);vCtx.fillText(Math.round((py-40)/zoom),0,0);vCtx.restore();
+        vCtx.strokeStyle="rgba(255,255,255,0.15)";vCtx.beginPath();vCtx.moveTo(0,py);vCtx.lineTo(8,py);vCtx.stroke();
+    }
+}
+
+setTimeout(drawRulers,200);
+window.addEventListener("resize",function(){setTimeout(drawRulers,100);});
+</script>
+<script src="{% static 'js/design_editor.js' %}"></script>
+{% endblock %}
