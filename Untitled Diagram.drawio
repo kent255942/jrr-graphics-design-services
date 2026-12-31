@@ -4,101 +4,104 @@
       <root>
         <mxCell id="0" />
         <mxCell id="1" parent="0" />
-        <mxCell id="ZZptVH5tPjGSvukCpzCI-1" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;labelPerimeter=1;" value="Customer" vertex="1">
-          <mxGeometry height="60" width="30" x="60" y="130" as="geometry" />
+        <mxCell id="ZZptVH5tPjGSvukCpzCI-1" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;labelPerimeter=1;" value="Receiver Staff" vertex="1">
+          <mxGeometry height="60" width="30" x="60" y="210" as="geometry" />
         </mxCell>
-        <mxCell id="ZZptVH5tPjGSvukCpzCI-2" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;labelPerimeter=1;" value="Administrator" vertex="1">
-          <mxGeometry height="60" width="30" x="60" y="420" as="geometry" />
-        </mxCell>
-        <mxCell id="ZZptVH5tPjGSvukCpzCI-3" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;labelPerimeter=1;" value="Staff" vertex="1">
-          <mxGeometry height="60" width="30" x="60" y="270" as="geometry" />
+        <mxCell id="ZZptVH5tPjGSvukCpzCI-3" parent="1" style="shape=umlActor;verticalLabelPosition=bottom;verticalAlign=top;html=1;outlineConnect=0;labelPerimeter=1;" value="Delivery Personnel" vertex="1">
+          <mxGeometry height="60" width="30" x="60" y="440" as="geometry" />
         </mxCell>
         <mxCell id="ZZptVH5tPjGSvukCpzCI-4" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
-          <mxGeometry height="510" width="480" x="150" y="30" as="geometry" />
+          <mxGeometry height="570" width="500" x="150" y="30" as="geometry" />
         </mxCell>
-        <mxCell id="ZZptVH5tPjGSvukCpzCI-5" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Account Management Features" vertex="1">
-          <mxGeometry height="30" width="180" x="300" y="40" as="geometry" />
+        <mxCell id="ZZptVH5tPjGSvukCpzCI-5" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Order Handling and Production Management Features" vertex="1">
+          <mxGeometry height="30" width="310" x="245" y="40" as="geometry" />
         </mxCell>
-        <mxCell id="ZZptVH5tPjGSvukCpzCI-7" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="Register Account" vertex="1">
-          <mxGeometry height="50" width="120" x="305" y="90" as="geometry" />
+        <mxCell id="ZZptVH5tPjGSvukCpzCI-7" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="Review Submitted Order" vertex="1">
+          <mxGeometry height="50" width="120" x="241.25" y="90" as="geometry" />
         </mxCell>
-        <mxCell id="ZZptVH5tPjGSvukCpzCI-8" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="Login for Staff" vertex="1">
-          <mxGeometry height="50" width="120" x="215" y="280" as="geometry" />
+        <mxCell id="ZZptVH5tPjGSvukCpzCI-8" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="Mark Order as Delivered&amp;nbsp;" vertex="1">
+          <mxGeometry height="50" width="127.5" x="236.25" y="430" as="geometry" />
         </mxCell>
         <mxCell id="ZZptVH5tPjGSvukCpzCI-9" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="ZZptVH5tPjGSvukCpzCI-7" value="">
           <mxGeometry height="50" relative="1" width="50" as="geometry">
-            <mxPoint x="110" y="160" as="sourcePoint" />
+            <mxPoint x="110" y="240" as="sourcePoint" />
             <mxPoint x="440" y="270" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="ZZptVH5tPjGSvukCpzCI-10" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="Create Staff Account" vertex="1">
-          <mxGeometry height="50" width="120" x="305" y="460" as="geometry" />
-        </mxCell>
-        <mxCell id="ZZptVH5tPjGSvukCpzCI-11" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="Verify Email Address" vertex="1">
-          <mxGeometry height="50" width="120" x="460" y="275" as="geometry" />
-        </mxCell>
         <mxCell id="ZZptVH5tPjGSvukCpzCI-13" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="ZZptVH5tPjGSvukCpzCI-8" value="">
           <mxGeometry height="50" relative="1" width="50" as="geometry">
-            <mxPoint x="110" y="305" as="sourcePoint" />
+            <mxPoint x="110" y="470" as="sourcePoint" />
             <mxPoint x="450" y="270" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="ZZptVH5tPjGSvukCpzCI-14" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="ZZptVH5tPjGSvukCpzCI-10" value="">
-          <mxGeometry height="50" relative="1" width="50" as="geometry">
-            <mxPoint x="110" y="450" as="sourcePoint" />
-            <mxPoint x="450" y="270" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="ZZptVH5tPjGSvukCpzCI-16" edge="1" parent="1" source="ZZptVH5tPjGSvukCpzCI-11" style="endArrow=none;dashed=1;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;startArrow=open;startFill=0;exitX=0;exitY=0;exitDx=0;exitDy=0;" target="ZZptVH5tPjGSvukCpzCI-7" value="">
-          <mxGeometry height="50" relative="1" width="50" as="geometry">
-            <mxPoint x="365" y="150" as="sourcePoint" />
-            <mxPoint x="415" y="100" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="ZZptVH5tPjGSvukCpzCI-17" edge="1" parent="1" source="ZZptVH5tPjGSvukCpzCI-11" style="endArrow=none;dashed=1;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;startArrow=open;startFill=0;entryX=1;entryY=0;entryDx=0;entryDy=0;exitX=0;exitY=1;exitDx=0;exitDy=0;" target="ZZptVH5tPjGSvukCpzCI-10" value="">
-          <mxGeometry height="50" relative="1" width="50" as="geometry">
-            <mxPoint x="400" y="320" as="sourcePoint" />
-            <mxPoint x="450" y="270" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="ZZptVH5tPjGSvukCpzCI-18" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="Login for Customer" vertex="1">
-          <mxGeometry height="50" width="135" x="207.5" y="170" as="geometry" />
+        <mxCell id="ZZptVH5tPjGSvukCpzCI-18" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="Received and Record Cash Payment" vertex="1">
+          <mxGeometry height="50" width="172.5" x="215" y="150" as="geometry" />
         </mxCell>
         <mxCell id="ZZptVH5tPjGSvukCpzCI-19" edge="1" parent="1" source="ZZptVH5tPjGSvukCpzCI-18" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;exitX=0;exitY=0.5;exitDx=0;exitDy=0;" value="">
           <mxGeometry height="50" relative="1" width="50" as="geometry">
             <mxPoint x="400" y="320" as="sourcePoint" />
-            <mxPoint x="110" y="160" as="targetPoint" />
+            <mxPoint x="110" y="240" as="targetPoint" />
           </mxGeometry>
         </mxCell>
-        <mxCell id="ZZptVH5tPjGSvukCpzCI-20" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="Login for Administrator" vertex="1">
-          <mxGeometry height="50" width="120" x="215" y="390" as="geometry" />
+        <mxCell id="ZZptVH5tPjGSvukCpzCI-30" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="Update Production Item Statuses" vertex="1">
+          <mxGeometry height="50" width="165" x="218.75" y="215" as="geometry" />
         </mxCell>
-        <mxCell id="ZZptVH5tPjGSvukCpzCI-21" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="ZZptVH5tPjGSvukCpzCI-20" value="">
+        <mxCell id="ZZptVH5tPjGSvukCpzCI-31" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="ZZptVH5tPjGSvukCpzCI-30" value="">
           <mxGeometry height="50" relative="1" width="50" as="geometry">
-            <mxPoint x="110" y="450" as="sourcePoint" />
-            <mxPoint x="450" y="270" as="targetPoint" />
-          </mxGeometry>
-        </mxCell>
-        <mxCell id="ZZptVH5tPjGSvukCpzCI-22" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;rotation=60;" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;" vertex="1">
-          <mxGeometry height="30" width="80" x="410" y="190" as="geometry" />
-        </mxCell>
-        <mxCell id="ZZptVH5tPjGSvukCpzCI-23" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;rotation=295;" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;" vertex="1">
-          <mxGeometry height="30" width="80" x="420" y="390" as="geometry" />
-        </mxCell>
-        <mxCell id="ZZptVH5tPjGSvukCpzCI-24" parent="1" style="rounded=0;whiteSpace=wrap;html=1;" value="" vertex="1">
-          <mxGeometry height="60" width="110" x="680" y="270" as="geometry" />
-        </mxCell>
-        <mxCell id="ZZptVH5tPjGSvukCpzCI-25" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&amp;lt;&amp;lt;actor&amp;gt;&amp;gt;" vertex="1">
-          <mxGeometry height="30" width="80" x="695" y="270" as="geometry" />
-        </mxCell>
-        <mxCell id="ZZptVH5tPjGSvukCpzCI-27" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="Email Service" vertex="1">
-          <mxGeometry height="30" width="110" x="680" y="295" as="geometry" />
-        </mxCell>
-        <mxCell id="ZZptVH5tPjGSvukCpzCI-28" edge="1" parent="1" source="ZZptVH5tPjGSvukCpzCI-27" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=1;entryY=0.5;entryDx=0;entryDy=0;exitX=0;exitY=0.25;exitDx=0;exitDy=0;" target="ZZptVH5tPjGSvukCpzCI-11" value="">
-          <mxGeometry height="50" relative="1" width="50" as="geometry">
-            <mxPoint x="400" y="330" as="sourcePoint" />
+            <mxPoint x="110" y="240" as="sourcePoint" />
             <mxPoint x="450" y="280" as="targetPoint" />
           </mxGeometry>
+        </mxCell>
+        <mxCell id="ZZptVH5tPjGSvukCpzCI-32" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="Received and Record Cash Design Fee" vertex="1">
+          <mxGeometry height="50" width="175" x="212.5" y="278" as="geometry" />
+        </mxCell>
+        <mxCell id="ZZptVH5tPjGSvukCpzCI-33" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="ZZptVH5tPjGSvukCpzCI-32" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="110" y="240" as="sourcePoint" />
+            <mxPoint x="450" y="280" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ZZptVH5tPjGSvukCpzCI-34" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="Prepare Orders for Release" vertex="1">
+          <mxGeometry height="50" width="135" x="233.75" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="ZZptVH5tPjGSvukCpzCI-35" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="ZZptVH5tPjGSvukCpzCI-34" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="110" y="241.25" as="sourcePoint" />
+            <mxPoint x="450" y="280" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ZZptVH5tPjGSvukCpzCI-36" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="Received and Record Cash on Delivery (COD) payment" vertex="1">
+          <mxGeometry height="50" width="245" x="215" y="490" as="geometry" />
+        </mxCell>
+        <mxCell id="ZZptVH5tPjGSvukCpzCI-37" edge="1" parent="1" style="endArrow=none;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" target="ZZptVH5tPjGSvukCpzCI-36" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="110" y="470" as="sourcePoint" />
+            <mxPoint x="450" y="300" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ZZptVH5tPjGSvukCpzCI-38" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="Assign Delivery Personnel" vertex="1">
+          <mxGeometry height="50" width="120" x="470" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="ZZptVH5tPjGSvukCpzCI-40" edge="1" parent="1" source="ZZptVH5tPjGSvukCpzCI-34" style="endArrow=none;dashed=1;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endFill=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;exitX=1;exitY=0.5;exitDx=0;exitDy=0;startArrow=open;startFill=0;" target="ZZptVH5tPjGSvukCpzCI-38" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="400" y="440" as="sourcePoint" />
+            <mxPoint x="450" y="390" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ZZptVH5tPjGSvukCpzCI-41" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&amp;lt;&amp;lt;extend&amp;gt;&amp;gt;" vertex="1">
+          <mxGeometry height="30" width="80" x="379" y="340" as="geometry" />
+        </mxCell>
+        <mxCell id="ZZptVH5tPjGSvukCpzCI-42" parent="1" style="ellipse;whiteSpace=wrap;html=1;shapeInside=1;" value="Provide Proof of Delivery (POD)" vertex="1">
+          <mxGeometry height="50" width="150" x="455" y="430" as="geometry" />
+        </mxCell>
+        <mxCell id="ZZptVH5tPjGSvukCpzCI-43" edge="1" parent="1" source="ZZptVH5tPjGSvukCpzCI-42" style="endArrow=none;dashed=1;html=1;rounded=0;defaultLabelBackgroundColor=page;labelPadding=0 4;endFill=0;startArrow=open;startFill=0;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" target="ZZptVH5tPjGSvukCpzCI-8" value="">
+          <mxGeometry height="50" relative="1" width="50" as="geometry">
+            <mxPoint x="440" y="290" as="sourcePoint" />
+            <mxPoint x="490" y="240" as="targetPoint" />
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="ZZptVH5tPjGSvukCpzCI-44" parent="1" style="text;html=1;whiteSpace=wrap;strokeColor=none;fillColor=none;align=center;verticalAlign=middle;rounded=0;" value="&amp;lt;&amp;lt;include&amp;gt;&amp;gt;" vertex="1">
+          <mxGeometry height="30" width="80" x="363.75" y="430" as="geometry" />
         </mxCell>
       </root>
     </mxGraphModel>
